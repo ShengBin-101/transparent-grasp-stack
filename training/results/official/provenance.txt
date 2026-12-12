@@ -1,0 +1,12 @@
+run:        remake_official  (the authors' released checkpoint)
+checkpoint: remake/checkpoints_official/remake_official.tar, epoch 39
+reldepth:   depthanything vits, frozen
+trained on: TransCG, as the ReMake paper trains (the release does not say).
+input:      640x480, depth_range 0.3-1.5, dataset GT transparent mask (paper protocol)
+subset:     the frozen 1177-frame subset, native 1280x720 scoring
+device:     CPU, 20 threads, 1795.9 s (the same model as on the GPU)
+scored:     2026-09-19
+
+RESULT
+  masked RMSE 11.2 mm   D435 9.0 / L515 13.4   FAIL 2.1 %   GOOD 67.6 %
+  concavity   89 % over 541 instances

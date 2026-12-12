@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+from remake_grasp.stages.grasp_poses import main
+
+main()

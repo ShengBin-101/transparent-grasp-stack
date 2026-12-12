@@ -1,0 +1,16 @@
+# Pipeline presets, one per trial condition. PIPELINE=<name> (or pipeline:=<name>) picks one, and
+# MASK / REMAKE / TARGETS (or mask:= / remake:= / targets:=) override single entries.
+# Read by launch/pipeline.launch.py, launch/remake.launch.py, launch/sbg.launch.py and scripts/demo_offline.sh.
+#   mask:    seg (the segmenter), sam3 (SAM 3's text prompt) or none
+#   remake:  a ReMake checkpoint name from remake.launch.py's REMAKE table, or none (no depth completion)
+#   targets: depth (transparent objects from the mask, opaque ones from the raw depth), prompt, transparent or none
+
+# the segmenter's mask, the fine-tuned weights, prompt-free targets
+adapted: {mask: seg, remake: L_combo_both, targets: depth}
+
+# ReMake as released: SAM 3's mask and the authors' weights, with the same targets as ADAPTED,
+# so only the depth differs between the two
+baseline: {mask: sam3, remake: official, targets: depth}
+
+# a plain RGB-D pipeline: the raw sensor depth into SBG, no mask, no target filter
+raw: {mask: none, remake: none, targets: none}
